@@ -21,6 +21,7 @@ def checkout_page(page):
     return CheckoutPage(page)
 
 @pytest.fixture
-def logged_in(login_page):
+def logged_in(login_page, inventory_page):
     login_page.open()
     login_page.login("standard_user", "secret_sauce")
+    inventory_page.wait_until_loaded()
